@@ -1,0 +1,70 @@
+version: 1.0
+provider:
+  name: openfaas
+  gateway: http://127.0.0.1:8080
+
+functions:
+
+  discord-interactions:
+    lang: python3-http
+    handler: ./discord-interactions
+    image: drilio/discord-interactions:latest
+    environment:
+      USER_PREFS_URL: "http://gateway.openfaas:8080/function/user-prefs"
+      WEATHER_URL:    "http://gateway.openfaas:8080/function/weather"
+      HISTORY_URL:    "http://gateway.openfaas:8080/function/history-query"
+    secrets:
+      - discord-pubkey
+
+  user-prefs:
+    lang: python3-http
+    handler: ./user-prefs
+    image: drilio/user-prefs:latest
+    environment:
+      MONGO_DB:         myweather
+      MONGO_COLLECTION: users
+    secrets:
+      - mongo-uri
+
+  weather:
+    lang: python3-http
+    handler: ./weather
+    image: drilio/weather:latest
+    environment:
+      NATS_URL:     "nats://nats.openfaas:4222"
+      NATS_SUBJECT: "weather.queries"
+    secrets:
+      - owm-key
+
+  history-logger:
+    lang: python3-http
+    handler: ./history-logger
+    image: drilio/history-logger:latest
+    environment:
+      MONGO_DB:         myweather
+      MONGO_COLLECTION: history
+      NATS_URL:         "nats://nats.openfaas:4222"
+      NATS_SUBJECT:     "weather.queries"
+    secrets:
+      - mongo-uri
+
+  history-query:
+    lang: python3-http
+    handler: ./history-query
+    image: drilio/history-query:latest
+    environment:
+      MONGO_DB:         myweather
+      MONGO_COLLECTION: history
+    secrets:
+      - mongo-uri
+
+  admin-notifier:
+    lang: python3-http
+    handler: ./admin-notifier
+    image: drilio/admin-notifier:latest
+    environment:
+      NATS_URL:     "nats://nats.openfaas:4222"
+      NATS_SUBJECT: "weather.errors"
+    secrets:
+      - discord-token
+      - admin-channel

@@ -1,0 +1,4 @@
+# .gitignore
+infra/04-secrets.yaml
+*.local.yaml
+.env

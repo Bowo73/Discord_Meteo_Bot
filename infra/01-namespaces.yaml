@@ -1,0 +1,34 @@
+# infra/01-namespaces.yaml
+# ----------------------------------------------------------------------
+# Namespaces du projet :
+# - openfaas        : composants core OpenFaaS (gateway, nats, etc.)
+# - openfaas-fn     : où sont déployées TES fonctions
+# - data            : MongoDB et autres dépendances data
+# ----------------------------------------------------------------------
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: data
+  labels:
+    name: data
+    purpose: databases
+---
+# Les namespaces openfaas et openfaas-fn sont créés par arkade,
+# mais on les déclare ici pour la traçabilité IaC.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openfaas
+  labels:
+    name: openfaas
+    access: openfaas-system
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openfaas-fn
+  labels:
+    name: openfaas-fn
+    access: openfaas
+    # Indispensable pour que la gateway puisse invoquer les fonctions
+    role: openfaas-fn

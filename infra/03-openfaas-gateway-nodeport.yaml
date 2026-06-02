@@ -1,0 +1,28 @@
+# infra/03-openfaas-gateway-nodeport.yaml
+# ----------------------------------------------------------------------
+# Expose la gateway OpenFaaS en NodePort 31112.
+# Couplé au extraPortMappings du cluster Kind (00-kind-cluster.yaml),
+# cela rend la gateway accessible directement sur http://127.0.0.1:8080
+# depuis ta machine, SANS avoir besoin de `kubectl port-forward`.
+#
+# IMPORTANT : on NE touche PAS au service "gateway" original (ClusterIP)
+# car il est utilisé en interne par OpenFaaS. On crée un service séparé
+# "gateway-nodeport" qui pointe vers les mêmes pods.
+# ----------------------------------------------------------------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway-nodeport
+  namespace: openfaas
+  labels:
+    app: gateway
+    component: gateway-external-access
+spec:
+  type: NodePort
+  selector:
+    app: gateway       # cible les mêmes pods que le service "gateway"
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      nodePort: 31112  # mappé sur l'hôte 8080 via Kind
