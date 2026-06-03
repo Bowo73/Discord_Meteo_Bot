@@ -136,6 +136,20 @@ kubectl get pods -n openfaas
 kubectl get pods -n openfaas-fn
 \```
 
+# Grafana
+kubectl create namespace monitoring
+
+kubectl create deployment grafana `
+  --image=grafana/grafana:latest `
+  -n monitoring
+
+kubectl expose deployment grafana `
+  --type=ClusterIP `
+  --port=3000 `
+  --target-port=3000 `
+  -n monitoring
+
+kubectl port-forward -n monitoring svc/grafana 3000:3000
 ---
 
 ## 📝 License

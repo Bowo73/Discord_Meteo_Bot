@@ -8,7 +8,7 @@ functions:
   discord-interactions:
     lang: python3-http
     handler: ./discord-interactions
-    image: drilio/discord-interactions:latest
+    image: bowo73/discord-interactions:latest
     environment:
       USER_PREFS_URL: "http://gateway.openfaas:8080/function/user-prefs"
       WEATHER_URL:    "http://gateway.openfaas:8080/function/weather"
@@ -19,7 +19,7 @@ functions:
   user-prefs:
     lang: python3-http
     handler: ./user-prefs
-    image: drilio/user-prefs:latest
+    image: bowo73/user-prefs:latest
     environment:
       MONGO_DB:         myweather
       MONGO_COLLECTION: users
@@ -29,7 +29,7 @@ functions:
   weather:
     lang: python3-http
     handler: ./weather
-    image: drilio/weather:latest
+    image: bowo73/weather:latest
     environment:
       NATS_URL:     "nats://nats.openfaas:4222"
       NATS_SUBJECT: "weather.queries"
@@ -39,7 +39,7 @@ functions:
   history-logger:
     lang: python3-http
     handler: ./history-logger
-    image: drilio/history-logger:latest
+    image: bowo73/history-logger:latest
     environment:
       MONGO_DB:         myweather
       MONGO_COLLECTION: history
@@ -51,7 +51,7 @@ functions:
   history-query:
     lang: python3-http
     handler: ./history-query
-    image: drilio/history-query:latest
+    image: bowo73/history-query:latest
     environment:
       MONGO_DB:         myweather
       MONGO_COLLECTION: history
@@ -61,7 +61,7 @@ functions:
   admin-notifier:
     lang: python3-http
     handler: ./admin-notifier
-    image: drilio/admin-notifier:latest
+    image: bowo73/admin-notifier:latest
     environment:
       NATS_URL:     "nats://nats.openfaas:4222"
       NATS_SUBJECT: "weather.errors"
