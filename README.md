@@ -150,6 +150,8 @@ kubectl expose deployment grafana `
   -n monitoring
 
 kubectl port-forward -n monitoring svc/grafana 3000:3000
+
+http://prometheus.openfaas.svc.cluster.local:9090
 ---
 
 ## 📝 License
